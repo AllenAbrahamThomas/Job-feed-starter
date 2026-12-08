@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Find your next opportunity. Browse entry-level jobs for freshers across India.">
+  <title>FirstStep — Fresher jobs</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17221d;
+      --muted: #66736c;
+      --line: #e1e7e1;
+      --paper: #fff;
+      --canvas: #f6f7f2;
+      --green: #246b4b;
+      --mint: #dff1e5;
+      --shadow: 0 12px 34px rgba(22, 50, 35, .07);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .topbar { height: 68px; background: rgba(255,255,255,.86); border-bottom: 1px solid var(--line); display: flex; align-items: center; }
+    .topbar-inner, main, footer { width: min(100% - 36px, 1050px); margin-inline: auto; }
+    .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); font-weight: 760; letter-spacing: -.035em; text-decoration: none; }
+    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 11px; color: white; background: var(--green); font-size: 17px; }
+    .top-note { margin-left: auto; font-size: 13px; color: var(--muted); }
+    main { padding-block: 40px 70px; }
+    .hero { max-width: 660px; margin-bottom: 28px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 5px 10px; color: var(--green); background: var(--mint); border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4b9a6b; }
+    h1 { margin: 14px 0 8px; max-width: 620px; font-size: clamp(34px, 7vw, 54px); line-height: 1.04; letter-spacing: -.055em; }
+    .hero p { margin: 0; color: var(--muted); font-size: 16px; }
+    .search-panel { padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+    .controls { display: grid; gap: 10px; }
+    .control { min-width: 0; }
+    .control label { display: block; margin: 0 0 5px 2px; color: #47534c; font-size: 12px; font-weight: 700; }
+    .input-wrap { position: relative; }
+    .input-wrap svg { position: absolute; top: 50%; left: 13px; width: 18px; height: 18px; color: #7b8880; transform: translateY(-50%); pointer-events: none; }
+    input, select { width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid #dce3dc; border-radius: 11px; outline: none; background: white; color: var(--ink); font: inherit; }
+    input { padding-left: 40px; }
+    input:focus, select:focus { border-color: #4a9a6a; box-shadow: 0 0 0 3px rgba(74,154,106,.14); }
+    .results-head { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; margin: 27px 2px 12px; }
+    .results-head h2 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+    #result-count { color: var(--muted); font-size: 13px; }
+    .job-list { display: grid; gap: 11px; }
+    .job-card { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 13px; padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: 0 3px 12px rgba(22,50,35,.025); }
+    .company-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: #eef3eb; color: var(--green); font-size: 16px; font-weight: 800; }
+    .job-main { min-width: 0; }
+    .job-title { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 720; letter-spacing: -.02em; }
+    .company { margin-top: 3px; color: #435148; font-size: 14px; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 7px 12px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .job-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .tag { padding: 3px 8px; border-radius: 999px; background: var(--mint); color: #286346; font-size: 11px; font-weight: 700; }
+    .job-action { grid-column: 2; justify-self: start; align-self: center; display: inline-flex; align-items: center; justify-content: center; min-height: 38px; margin-top: 2px; padding: 0 13px; border-radius: 9px; background: var(--green); color: white; font-size: 13px; font-weight: 700; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+    .job-action:hover { background: #18573b; transform: translateY(-1px); }
+    .state { padding: 34px 16px; border: 1px dashed #cad5cb; border-radius: 15px; color: var(--muted); background: rgba(255,255,255,.65); text-align: center; }
+    .state strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding-block: 18px 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    footer a { text-decoration-color: #aebbb1; text-underline-offset: 3px; }
+    @media (min-width: 640px) {
+      .topbar-inner, main, footer { width: min(100% - 56px, 1050px); }
+      main { padding-top: 58px; }
+      .hero { margin-bottom: 31px; }
+      .search-panel { padding: 16px; }
+      .controls { grid-template-columns: minmax(0,1fr) 250px; align-items: end; }
+      .job-card { grid-template-columns: 48px minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 18px; }
+      .company-icon { width: 48px; height: 48px; }
+      .job-action { grid-column: 3; grid-row: 1; margin: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner" style="display:flex;align-items:center;width:min(100% - 36px,1050px);margin-inline:auto">
+      <a class="brand" href="./" aria-label="FirstStep home"><span class="brand-mark" aria-hidden="true">↗</span><span>firststep</span></a>
+      <span class="top-note">A better start to your career</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <span class="eyebrow">Made for your first move</span>
+      <h1 id="page-title">Your next step starts here.</h1>
+      <p>Explore fresher-friendly roles and find a place to begin.</p>
+    </section>
+    <section class="search-panel" aria-label="Filter jobs">
+      <div class="controls">
+        <div class="control">
+          <label for="role-search">Search roles</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+            <input id="role-search" type="search" placeholder="Try “designer” or “analyst”" autocomplete="off">
+          </div>
+        </div>
+        <div class="control">
+          <label for="city-filter">City</label>
+          <select id="city-filter"><option value="">All cities</option></select>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="results-title">
+      <div class="results-head"><h2 id="results-title">Open opportunities</h2><span id="result-count" aria-live="polite">Loading jobs…</span></div>
+      <div class="job-list" id="job-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><span>Thoughtful beginnings, one role at a time.</span><a href="https://github.com/AllenAbrahamThomas/Job-feed-starter">About this feed</a></footer>
+  <script>
+    const aliases = { bangalore: "Bengaluru", gurgaon: "Gurugram", delhi: "New Delhi", "navi mumbai": "Mumbai" };
+    const normalizeCity = value => aliases[value.trim().toLocaleLowerCase()] || value.trim().replace(/\b\p{L}/gu, char => char.toLocaleUpperCase());
+    const fresher = job => {
+      const experience = String(job.experience || "").toLocaleLowerCase();
+      if (experience.includes("fresher") || experience.includes("intern")) return true;
+      const numbers = experience.match(/\d+/g);
+      return numbers ? Number(numbers[0]) <= 1 : false;
+    };
+    const canonicalUrl = value => {
+      try {
+        const url = new URL(value, location.href);
+        for (const key of [...url.searchParams.keys()]) if (key.toLocaleLowerCase().startsWith("utm_")) url.searchParams.delete(key);
+        url.hash = "";
+        url.pathname = url.pathname.replace(/\/$/, "");
+        return url.href.toLocaleLowerCase();
+      } catch { return String(value || "").trim().toLocaleLowerCase(); }
+    };
+    const uniqueJobs = jobs => {
+      const seen = new Set();
+      return jobs.filter(job => {
+        const key = job.url ? `url:${canonicalUrl(job.url)}` : `details:${[job.company, job.title, job.city].map(value => String(value || "").trim().toLocaleLowerCase()).join("|")}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
+    const list = document.querySelector("#job-list");
+    const count = document.querySelector("#result-count");
+    const searchBox = document.querySelector("#role-search");
+    const cityFilter = document.querySelector("#city-filter");
+    let jobs = [];
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    const formatDate = value => {
+      if (!value) return "Recently posted";
+      const date = new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime()) ? value : `Posted ${new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" }).format(date)}`;
+    };
+    function render() {
+      const query = searchBox.value.trim().toLocaleLowerCase();
+      const city = cityFilter.value;
+      const filtered = jobs.filter(job => (!city || normalizeCity(job.city) === city) && (!query || String(job.title || "").toLocaleLowerCase().includes(query)));
+      count.textContent = `${filtered.length} ${filtered.length === 1 ? "role" : "roles"}`;
+      if (!filtered.length) {
+        list.innerHTML = '<div class="state"><strong>No matching roles yet</strong>Try another search or choose a different city.</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(job => {
+        const title = escapeHtml(job.title || "Untitled role");
+        const company = escapeHtml(job.company || "Company");
+        const cityName = escapeHtml(normalizeCity(job.city || "Location not listed"));
+        const experience = escapeHtml(job.experience || "Entry level");
+        const posted = escapeHtml(formatDate(job.posted_on));
+        const initial = escapeHtml((job.company || "?").trim().charAt(0).toLocaleUpperCase());
+        const href = escapeHtml(job.url || "#");
+        return `<article class="job-card"><div class="company-icon" aria-hidden="true">${initial}</div><div class="job-main"><h3 class="job-title">${title}</h3><div class="company">${company}</div><div class="job-meta"><span>⌖ ${cityName}</span><span class="tag">${experience}</span><span>${posted}</span></div></div><a class="job-action" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="View ${title} at ${company}">View role <span aria-hidden="true"> ↗</span></a></article>`;
+      }).join("");
+    }
+    searchBox.addEventListener("input", render);
+    cityFilter.addEventListener("change", render);
+    fetch("./data/jobs.json")
+      .then(response => { if (!response.ok) throw new Error("Could not load jobs"); return response.json(); })
+      .then(data => {
+        jobs = uniqueJobs(data.filter(fresher).map(job => ({ ...job, city: normalizeCity(job.city || "") })))
+          .sort((a, b) => String(b.posted_on || "").localeCompare(String(a.posted_on || "")));
+        const cities = [...new Set(jobs.map(job => job.city).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+        cityFilter.insertAdjacentHTML("beforeend", cities.map(city => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`).join(""));
+        render();
+      })
+      .catch(() => {
+        count.textContent = "Feed unavailable";
+        list.innerHTML = '<div class="state"><strong>We couldn’t load the jobs</strong>Please refresh in a moment.</div>';
+      });
+  </script>
+</body>
+</html>
