@@ -1,5 +1,6 @@
 """Tiny job feed for freshers. Read data/jobs.json, clean it, and filter it."""
 import json, re
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 CITY_ALIASES = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "New Delhi", "navi mumbai": "Mumbai"}
 
@@ -9,7 +10,7 @@ def load(path="data/jobs.json"):
 
 def normalize_city(city):
     c = city.strip()
-    return CITY_ALIASES.get(c, c.title())
+    return CITY_ALIASES.get(c.casefold(), c.title())
 
 def min_years(experience):
     """Smallest number of years a post accepts. 'Fresher'/'Internship' = 0."""
@@ -17,7 +18,7 @@ def min_years(experience):
     if "fresher" in e or "intern" in e:
         return 0
     nums = re.findall(r"\d+", e)
-    return int(nums[-1]) if nums else None
+    return int(nums[0]) if nums else None
 
 def is_fresher(job):
     """A post is for freshers if it accepts 0 or 1 years."""
@@ -25,10 +26,20 @@ def is_fresher(job):
     return y is not None and y <= 1
 
 def dedupe(jobs):
-    """Remove the same post listed twice (same company + title + city)."""
+    """Remove repeated posts, ignoring text case and URL tracking parameters."""
     seen, out = set(), []
     for j in jobs:
-        k = (j["company"], j["title"], j["city"])
+        url = j.get("url", "").strip()
+        if url:
+            parts = urlsplit(url)
+            query = [(name, value) for name, value in parse_qsl(parts.query, keep_blank_values=True)
+                     if not name.casefold().startswith("utm_")]
+            canonical_url = urlunsplit((parts.scheme.casefold(), parts.netloc.casefold(),
+                                        parts.path.rstrip("/"), urlencode(query), ""))
+            k = ("url", canonical_url)
+        else:
+            k = ("details", *(str(j.get(field, "")).strip().casefold()
+                               for field in ("company", "title", "city")))
         if k not in seen:
             seen.add(k)
             out.append(j)
