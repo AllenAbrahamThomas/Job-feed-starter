@@ -14,6 +14,6 @@ Run the tests: `pip install pytest && pytest -q`.
 
 ## Frontend
 
-The mobile-first fresher feed is in `site/`. To preview it locally, run `python -m http.server 8080 --directory site` and open `http://127.0.0.1:8080`.
+The mobile-first fresher feed is in `index.html` and loads its jobs from the canonical `data/jobs.json`. To preview it locally, run `python -m http.server 8080` from the repository root and open `http://127.0.0.1:8080`.
 
-The GitHub Pages workflow publishes the site when changes are pushed to `main` (or when manually started from the Actions tab). It copies the current `data/jobs.json` into the static site before publishing.
+The GitHub Pages workflow publishes the site when changes are pushed to `main` (or when manually started from the Actions tab). It assembles a temporary publish folder from `index.html` and `data/jobs.json`; the repository keeps only the canonical JSON file.

@@ -25,14 +25,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Copy current jobs data into the site
+      - name: Assemble static site from canonical sources
         run: |
-          mkdir -p site/data
-          cp data/jobs.json site/data/jobs.json
+          mkdir -p dist/data
+          cp index.html dist/index.html
+          cp data/jobs.json dist/data/jobs.json
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
